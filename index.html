@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MorganBot — Twój pomocnik na Discordzie</title>
+  <meta name="description" content="Bot discord dla ciebie :)))))" />
+  <meta name="theme-color" content="#111827" />
+  <meta property="og:title" content="Morgan Bot — Twój pomocnik na Discordzie" />
+  <meta property="og:description" content="Dodaj bota na swój serwer i odkryj przydatne komendy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dummyimage.com/1200x630/111827/ffffff&text=NazwaBota" />
+  <style>
+    /* ====== Reset & base ====== */
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #0b1020;
+      --panel: #0f172a;
+      --muted: #94a3b8;
+      --text: #e5e7eb;
+      --accent: #6ee7ff;
+      --accent-2: #a78bfa;
+      --ring: #22d3ee;
+      --ok: #34d399;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#f8fafc; --panel:#ffffff; --text:#111827; --muted:#475569; --shadow:0 10px 30px rgba(2,6,23,.08);}  
+    }
+    html, body { height:100%; }
+    body {
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Noto Sans", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(167,139,250,.25), transparent 60%),
+                  radial-gradient(900px 500px at -10% 10%, rgba(34,211,238,.18), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+
+    /* ====== Header ====== */
+    header { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(10px); background: color-mix(in oklab, var(--bg) 75%, transparent); border-bottom: 1px solid color-mix(in oklab, var(--text) 10%, transparent); }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding: 14px 0; }
+    .brand { display:flex; gap:10px; align-items:center; font-weight:700; letter-spacing:.3px; }
+    .logo { width:36px; height:36px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: var(--shadow); display:grid; place-items:center; font-weight:900; color:#0b1020; }
+    .nav-actions { display:flex; gap:10px; align-items:center; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding: 10px 14px; border-radius: 999px; background: #111827; color:#fff; border:1px solid color-mix(in oklab, white 10%, transparent); box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease, background .2s ease; font-weight:600; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+    .btn.primary { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color:#0b1020; border: none; }
+    .btn.ghost { background: transparent; border:1px solid color-mix(in oklab, var(--text) 12%, transparent); color: var(--text); }
+    .hide-mobile { display:none; }
+
+    /* ====== Hero ====== */
+    .hero { padding: 56px 0 40px; text-align:center; }
+    .kicker { display:inline-block; font-size:12px; text-transform:uppercase; letter-spacing:.2em; color: var(--muted); border:1px solid color-mix(in oklab, var(--text) 10%, transparent); padding:6px 10px; border-radius:999px; }
+    h1 { font-size: clamp(28px, 5vw, 48px); margin: 14px 0 10px; line-height:1.15; }
+    .lead { font-size: clamp(15px, 2.2vw, 18px); color: var(--muted); margin: 0 auto; max-width: 700px; }
+    .cta { display:flex; gap:12px; justify-content:center; margin-top: 22px; flex-wrap: wrap; }
+
+    /* ====== Sections ====== */
+    section { padding: 44px 0; }
+    .grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--panel); border:1px solid color-mix(in oklab, var(--text) 10%, transparent); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+    .card h3 { margin: 4px 0 6px; font-size: 18px; }
+    .muted { color: var(--muted); }
+
+    /* ====== Commands table ====== */
+    table { width:100%; border-collapse: collapse; overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow); }
+    thead { background: color-mix(in oklab, var(--panel) 80%, black); }
+    th, td { text-align:left; padding: 14px 16px; border-bottom: 1px solid color-mix(in oklab, var(--text) 10%, transparent); }
+    tbody tr:hover { background: color-mix(in oklab, var(--panel) 70%, black); }
+
+    /* ====== FAQ ====== */
+    details { background: var(--panel); border:1px solid color-mix(in oklab, var(--text) 10%, transparent); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+    details + details { margin-top: 10px; }
+    summary { cursor: pointer; font-weight:600; }
+
+    /* ====== Footer ====== */
+    footer { padding: 40px 0; color: var(--muted); border-top: 1px solid color-mix(in oklab, var(--text) 10%, transparent); }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+      .hide-tablet { display: none; }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .hide-mobile { display: inline-flex; }
+      .btn.hide-mobile { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">NB</div>
+        <span>NazwaBota</span>
+      </div>
+      <nav class="nav-actions">
+        <a class="btn ghost hide-mobile" href="#funkcje">Funkcje</a>
+        <a class="btn ghost hide-mobile" href="#komendy">Komendy</a>
+        <a class="btn ghost hide-mobile" href="#faq">FAQ</a>
+        <button id="themeToggle" class="btn" aria-label="Przełącz motyw">🌓</button>
+        <a class="btn primary" href="INVITE_URL" target="_blank" rel="noopener">➕ Dodaj bota</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====== Hero ====== -->
+  <div class="container hero">
+    <span class="kicker">Lekki • Szybki • Intuicyjny</span>
+    <h1>Bot Discord, który ułatwia życie Twojej społeczności</h1>
+    <p class="lead">Prosta strona w czystym HTML + CSS + odrobina JS. Dodaj bota, sprawdź komendy i zacznij korzystać w minutę.</p>
+    <div class="cta">
+      <a class="btn primary" href="INVITE_URL" target="_blank" rel="noopener">Dodaj na serwer</a>
+      <a class="btn" href="SUPPORT_SERVER_URL" target="_blank" rel="noopener">💬 Serwer wsparcia</a>
+      <a class="btn ghost" href="#komendy">📜 Lista komend</a>
+    </div>
+  </div>
+
+  <!-- ====== Features ====== -->
+  <section id="funkcje">
+    <div class="container">
+      <h2>Co potrafi <span style="background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;">NazwaBota</span>?</h2>
+      <p class="muted">Skupiliśmy się na szybkości i czytelności. Zero zbędnych wodotrysków.</p>
+      <div class="grid" style="margin-top:16px;">
+        <article class="card"><h3>⚡ Szybkie reakcje</h3><p class="muted">Niskie opóźnienia i stabilność 24/7.</p></article>
+        <article class="card"><h3>🛡️ Moderacja</h3><p class="muted">Kick/ban, timeout, automoderacja i logi.</p></article>
+        <article class="card"><h3>🎯 Narzędzia</h3><p class="muted">Ankiety, przypomnienia, role reaction, poziomy.</p></article>
+        <article class="card"><h3>🙏i wiele więcej głupich eeee no</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== How it works ====== -->
+  <section id="jak-to-dziala">
+    <div class="container grid">
+      <div class="card">
+        <h3>1. Dodaj bota</h3>
+        <p class="muted">Kliknij „Dodaj na serwer” i nadaj uprawnienia. Link <strong>INVITE_URL</strong> ustaw poniżej w kodzie.</p>
+      </div>
+      <div class="card">
+        <h3>2. Skonfiguruj</h3>
+        <p class="muted">Użyj prostych komend konfiguracji albo panelu (opcjonalnie, gdy dodasz w przyszłości).</p>
+      </div>
+      <div class="card">
+        <h3>3. Korzystaj</h3>
+        <p class="muted">Użytkownicy mogą od razu wołać komendy i cieszyć się funkcjami.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Commands ====== -->
+  <section id="komendy">
+    <div class="container">
+      <h2>Najważniejsze komendy</h2>
+      <p class="muted">Przykładowa lista — podmień na własne.</p>
+      <div class="card" style="padding:0; overflow:hidden;">
+        <table>
+          <thead>
+            <tr>
+              <th>Komenda</th>
+              <th>Opis</th>
+              <th class="hide-tablet">Użycie</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>/help</td><td>Wyświetla pomoc i linki.</td><td class="hide-tablet">/help</td></tr>
+            <tr><td>/setup</td><td>Podstawowa konfiguracja kanałów i ról.</td><td class="hide-tablet">/setup</td></tr>
+            <tr><td>/moderate</td><td>Akcje moderacyjne (timeout/kick/ban).</td><td class="hide-tablet">/moderate user:@nick action:timeout</td></tr>
+            <tr><td>/remind</td><td>Tworzy przypomnienie.</td><td class="hide-tablet">/remind "Spotkanie" 2h</td></tr>
+            <tr><td>/stats</td><td>Statystyki serwera lub użytkownika.</td><td class="hide-tablet">/stats server:true</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Stats (fake placeholders) ====== -->
+  <section id="statystyki">
+    <div class="container grid">
+      <div class="card"><h3>Serwery</h3><p class="muted"><strong id="guilds">1,248</strong></p></div>
+      <div class="card"><h3>Użytkownicy</h3><p class="muted"><strong id="users">128,531</strong></p></div>
+      <div class="card"><h3>Uptime</h3><p class="muted"><strong id="uptime">99.9%</strong></p></div>
+    </div>
+  </section>
+
+  <!-- ====== FAQ ====== -->
+  <section id="faq">
+    <div class="container">
+      <h2>FAQ</h2>
+      <details>
+        <summary>Jak dodać bota na serwer?</summary>
+        <p>Użyj przycisku „Dodaj na serwer”. W kodzie tej strony podmień <code>INVITE_URL</code> na swój link OAuth2.</p>
+      </details>
+      <details>
+        <summary>Czy bot był karany</summary>
+        <p>Tak, to czysty Bot nie został karany :O</p>
+      </details>
+      <details>
+        <summary>Jak edytować listę komend?</summary>
+        <p>W sekcji „Najważniejsze komendy” zamień wiersze tabeli na swoje.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; justify-content:space-between;">
+      <span>© <span id="year"></span> MorganBot • Made with Cedek ©COPYRIGHT CEDEK</span>
+      <div style="display:flex; gap:10px;">
+        <a class="btn ghost" href="SUPPORT_SERVER_URL" target="_blank" rel="noopener">Serwer wsparcia</a>
+        <a class="btn ghost" href="mailto:kontakt@example.com">Kontakt</a>
+        <a class="btn" href="#">⬆ Powrót</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Podmień te zmienne na swoje linki
+    const INVITE_URL = "https://discord.com/oauth2/authorize?client_id=1402056689271963768&permissions=8&integration_type=0&scope=applications.commands+bot";
+    const SUPPORT_SERVER_URL = "https://dc.gg/comcedek";
+
+    // Zastosuj linki do przycisków z placeholderami
+    for (const a of document.querySelectorAll('a[href="INVITE_URL"]')) a.href = INVITE_URL;
+    for (const a of document.querySelectorAll('a[href="SUPPORT_SERVER_URL"]')) a.href = SUPPORT_SERVER_URL;
+
+    // Rok w stopce
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Prosty przełącznik motywu (preferuje system, ale pozwala wymusić)
+    const toggle = document.getElementById('themeToggle');
+    const STORAGE_KEY = 'nb-theme';
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)');
+    const setTheme = (mode) => {
+      if (mode === 'light') {
+        document.documentElement.style.setProperty('--bg', '#f8fafc');
+        document.documentElement.style.setProperty('--panel', '#ffffff');
+        document.documentElement.style.setProperty('--text', '#111827');
+        document.documentElement.style.setProperty('--muted', '#475569');
+        document.documentElement.style.setProperty('--shadow', '0 10px 30px rgba(2,6,23,.08)');
+      } else {
+        document.documentElement.style.setProperty('--bg', '#0b1020');
+        document.documentElement.style.setProperty('--panel', '#0f172a');
+        document.documentElement.style.setProperty('--text', '#e5e7eb');
+        document.documentElement.style.setProperty('--muted', '#94a3b8');
+        document.documentElement.style.setProperty('--shadow', '0 10px 30px rgba(0,0,0,.35)');
+      }
+    };
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) setTheme(saved);
+    toggle.addEventListener('click', () => {
+      const current = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+      const next = current === '#f8fafc' ? 'dark' : 'light';
+      localStorage.setItem(STORAGE_KEY, next);
+      setTheme(next);
+    });
+
+    // (Opcjonalnie) lekkie animacje wejścia
+    const reveal = () => document.querySelectorAll('.card, .kicker, h1, .lead, .cta, section h2').forEach((el, i) => {
+      el.animate([{opacity:0, transform:'translateY(8px)'},{opacity:1, transform:'translateY(0)'}], { duration: 450, delay: i*30, easing:'cubic-bezier(.2,.7,.3,1)', fill:'both' });
+    });
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', reveal); } else { reveal(); }
+  </script>
+</body>
+</html>
